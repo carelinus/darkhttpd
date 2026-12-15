@@ -180,6 +180,21 @@ For example, the following would serve files from the current user's dev/mywebsi
 docker run -p 8080:80 -v ~/dev/mywebsite:/var/www/htdocs:ro darkhttpd
 ```
 
+### Pre-built multi-platform images (addition to original project)
+
+Pre-built images for **linux/amd64** and **linux/arm64** are available on GitHub Container Registry:
+
+```
+docker pull ghcr.io/carelinus/darkhttpd:latest
+```
+
+The image is a multi-platform manifest — Docker automatically pulls the correct architecture for your host.
+
+Run with:
+```
+docker run -p 8080:80 -v ~/dev/mywebsite:/var/www/htdocs:ro ghcr.io/carelinus/darkhttpd:latest
+```
+
 Enjoy.
 
 ## How to test darkhttpd
